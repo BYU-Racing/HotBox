@@ -11,15 +11,23 @@ FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_16> can1;
 
 
 void setup() {
-  // put your setup code here, to run once:
-  Serial.begin(9600);
-  can1.begin();
-  can1.setBaudRate(250000);
-  delay(1000);
-  Serial.println("START");
-  box.start(&can1, 2);
-  box2.start(&can1, 1);
-  Serial.println("Both Camera INIT Successful");
+    // Start Serial and wait for connection
+    Serial.begin(9600);
+    while (!Serial) { ; }  // Wait for USB Serial
+    Serial.println("START");
+
+    // Start CAN bus
+    can1.begin();
+    can1.setBaudRate(250000);
+    delay(500);
+
+    // Start HotBox instances safely
+    Serial.println("Initializing HotBoxes...");
+    box.start(&can1, 1);  // wheel 1
+    box2.start(&can1, 2); // wheel 2
+    Serial.println("HotBox initialization attempted.");
+
+    Serial.println("Setup complete. Entering loop...");
 }
 
 void loop() {
