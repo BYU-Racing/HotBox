@@ -81,10 +81,14 @@ void HotBox::printTemps() {
     Serial.print(camNum);
     Serial.println(" 4x4 downsampled middle frame (excluding outer 1/4 columns):");
 
+    // Change these to adjust downsampled size
     const int rows = 4;
     const int cols = 4;
 
-    // Define middle column range (exclude outer 1/4)
+    /*  Define middle column range (exclude outer 1/4); 
+    *    Can be adjusted to be wider/narrower 
+    *   I excluded the outer half because the camera range is wider than the tire width
+    */
     const int colLeft = NUM_FRAME_COLS / 4;                // skip left 8 columns
     const int colRight = (NUM_FRAME_COLS / 4) * 3;          // skip right 8 columns
     const int totalCols = colRight - colLeft; // 16 columns remaining
